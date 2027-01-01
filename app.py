@@ -22,7 +22,7 @@ def create_app(database_path: str, clock=time) -> Flask:
 
         if row is None:
             abort(404)
-        if row[1] != username:
+        if row[1] != username:  # Nonowners need a current grant.
             with sqlite3.connect(database_path) as db:
                 grant = db.execute(
                     "SELECT expires_at FROM grants "
