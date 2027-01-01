@@ -1,0 +1,7 @@
+# Security-critical training paths
+/.github/workflows/ @qprioleau
+/.github/CODEOWNERS @qprioleau
+/tests/ @qprioleau
+/scripts/security_gate.sh @qprioleau
+/requirements.txt @qprioleau
+/app.py @qprioleau
