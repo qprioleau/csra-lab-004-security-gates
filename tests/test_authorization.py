@@ -48,7 +48,7 @@ def test_owner_can_read_own_record(client):
 
 def test_other_user_cannot_read_record(client, tmp_path):
     response = client.get("/records/1", headers={"X-Lab-User": "bob"})
-    assert response.status_code == 200
+    assert response.status_code == 403
     assert b"Synthetic assessment" not in response.data
 
     with sqlite3.connect(tmp_path / "lab.sqlite3") as db:
